@@ -67,7 +67,17 @@ Con este ciclo, la primera tanda sumó diez etapas en una noche: de la 0.0.1 a l
 
 ## Estado
 
-En producción, en la versión 0.0.20, y probándolo. La última tanda rediseñó las tarjetas para mostrar una cosa por pantalla, sin nada flotando sobre el chat, y sumó un onboarding paso a paso para configurar avisos, el colectivo, las rutinas y la plata. Lo que sigue:
+En producción, en la versión 0.0.108, y lo sigo probando. Lo último es **la casa**: la armo, invito con un link a todas las personas que quiera y la llevamos entre todos. Tiene rutinas con tareas adentro ("lunes de limpieza: baño, pisos y basura"), listas de compras, cosas para hacer, gastos y gastos fijos. La plata va en partes iguales y broti dice quién le pasa cuánto a quién. Todo aparece también en el día y en el calendario de cada uno.
+
+Desde el rediseño de la 0.0.20 también sumó:
+
+- Un inicio con mi día y un calendario.
+- El mes planificado, que abre en lo que me falta pagar.
+- Charlar y compartir cosas con otra persona que usa broti.
+- Un servidor MCP, para usarlo desde ChatGPT, Claude u otra app.
+- Inglés y portugués.
+
+Lo que sigue:
 
 - Vincular Mercado Pago con un botón, sin pegar claves.
 - La pantallita: el firmware está escrito y lo estoy probando.
