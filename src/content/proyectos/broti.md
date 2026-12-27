@@ -67,13 +67,16 @@ Con este ciclo, la primera tanda sumó diez etapas en una noche: de la 0.0.1 a l
 
 ## Estado
 
-En producción, en la versión 0.0.108, y lo sigo probando. Lo último es **la casa**: la armo, invito con un link a todas las personas que quiera y la llevamos entre todos. Tiene rutinas con tareas adentro ("lunes de limpieza: baño, pisos y basura"), listas de compras, cosas para hacer, gastos y gastos fijos. La plata va en partes iguales y broti dice quién le pasa cuánto a quién. Todo aparece también en el día y en el calendario de cada uno.
+En producción, en la versión 0.0.153, y lo sigo probando. Lo último es **el año**: elijo hasta tres cosas ("quiero correr 500 km", "quiero ahorrar 2 millones") y broti me cuenta cómo vengo. No hay nada nuevo para cargar: el avance sale de las rutinas que ya tildo y de la plata que ya anoto. Una vez por mes lo repasamos, y también lo puedo armar o cambiar por chat.
 
 Desde el rediseño de la 0.0.20 también sumó:
 
-- Un inicio con mi día y un calendario.
+- Un inicio con mi día y nada más: lo atrasado, lo de hoy y un renglón por tema solo si tiene algo.
+- Ejemplos armados con lo mío al tocar el campo para escribir, para descubrir qué más se le puede pedir.
+- Ejercicio con varias actividades a la vez, cada una con su medida: el gym con su plan, correr en km, caminar en minutos.
+- La casa: invito con un link y llevamos entre todos las rutinas, las compras y los gastos. Broti dice quién le pasa cuánto a quién.
 - El mes planificado, que abre en lo que me falta pagar.
-- Charlar y compartir cosas con otra persona que usa broti.
+- Un calendario, y charlar y compartir cosas con otra persona que usa broti.
 - Un servidor MCP, para usarlo desde ChatGPT, Claude u otra app.
 - Inglés y portugués.
 
