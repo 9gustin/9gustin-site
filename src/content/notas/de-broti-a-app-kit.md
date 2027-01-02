@@ -1,6 +1,6 @@
 ---
-titulo: Cómo paso de un diseño a producción con IA sin estar en cada paso
-resumen: Qué decido yo, qué delego en la IA y cómo verifico lo que llega a producción. El rediseño de Plata y el template que salió de ese trabajo.
+titulo: Cómo aprendí a confiar en los agentes para llevar cambios a producción
+resumen: En broti reviso el diseño y dejo que los agentes implementen, prueben y publiquen. Qué instrucciones les doy y cómo compruebo que hicieron lo que pedí.
 fecha: 2027-01-01
 tags: [ia, ingeniería, producto]
 planta:
@@ -10,41 +10,41 @@ planta:
   porQue: El nogal. De una nuez te podés llevar la semilla entera a otro lado. Con App Kit quería hacer algo parecido con la forma de trabajar.
 ---
 
-El 31 de diciembre, después de mirar cómo iba a quedar el rediseño de [broti](/proyectos/broti), le escribí esto al agente que estaba coordinando el trabajo.
+Estoy desarrollando [broti](/proyectos/broti), una agenda personal a la que le hablo. Le puedo decir «el viernes vence el alquiler» y después, cuando abro la app, lo veo entre las cosas que tengo que hacer ese día.
+
+También puedo entrar a **Plata**, la sección de broti donde llevo las cuentas del mes. Ahí veo cuánto me falta pagar, qué vence primero y qué pagos ya hice.
+
+El 31 de diciembre estaba rediseñando esa pantalla junto con el resto de las secciones de la app. Revisé las propuestas que me habían armado los agentes de IA, elegí la que me cerraba y le escribí al que coordinaba el trabajo.
 
 > yo me voy a festejar año nuevo, quiero todo en prod
 
-Mientras yo estaba en otra, un agente abrió Plata en Chrome, entró a «Ver el mes», tocó la pestaña de pagos hechos y volvió para atrás. La URL era la correcta. El historial también. La pantalla seguía mostrando las tres pestañas.
+A esa altura todavía faltaba terminar de programar, probar los cambios y publicar la nueva versión de broti.
 
-Si la prueba terminaba en chequear la URL, ese cambio salía roto.
+¿Cómo hago para irme tranquilo con una instrucción tan corta? **La mayoría de las instrucciones ya se las había dado antes.** Las fui dejando por escrito en el proyecto cada vez que tuve que explicar cómo quería que se hiciera algo o que corregir algo que había salido mal.
 
-Me interesa contar cómo llegué a delegar hasta esa parte. Hace unos días escribí [cómo arrancaba una idea con Claude](/notas/vibecodear-sin-armar-basura). Desde entonces también empecé a trabajar con Codex. Y al cambiar de herramienta tuve que resolver algo bastante concreto. ¿Cómo le explico al que llega qué significa para mí que una feature esté terminada?
+En [la nota anterior](/notas/vibecodear-sin-armar-basura) conté cómo paso de una idea a un diseño. Esta vez quiero contar qué pasa después de que digo «sí, es eso».
 
-## Lo que hago yo todos los días
+## Qué significa para mí que esté terminado
 
-Uso broti. Es una agenda a la que le hablo. Si tengo un turno, le digo cuándo es y cuánto me sale. Después quiero abrir el celu y encontrar qué tengo que hacer hoy.
+En el inicio de broti veo lo más importante del día y abajo tengo una barra desde donde puedo escribirle, mandarle un audio o cambiar de sección. Me gustaba cómo había quedado. Pero entraba a Plata y me encontraba con una lista interminable de pagos.
 
-Por debajo hay una separación que me simplifica bastante el desarrollo. La IA interpreta lo que le digo. Una vez que entendió que tengo un turno el martes, guardarlo, mostrarlo en el día correcto y mandarme el aviso son tareas de la aplicación. Puedo probar esas tres cosas sin volver a preguntarle nada al modelo.
+Mi pedido fue que todas las secciones se sintieran como el inicio. Al ver la primera propuesta me di cuenta de que había algo que yo daba por sentado. Quería conservar esa misma barra incluso si entraba a una pantalla más adentro.
 
-Con el tiempo fui sumando cosas. Gastos, compras, ejercicio, cuentas de la casa. Un día entré a Plata y me encontré con un listado interminable. Entré a Casa y seguía ahí un encabezado de una versión vieja. En el inicio ya habíamos resuelto cómo mostrar lo importante y dejar el resto a mano. En cada sección parecía que habíamos arrancado de cero.
+Para eso pido que antes de programar un cambio grande me armen varias opciones en un HTML que pueda abrir y tocar. En la que elegí, Plata me muestra cuánto me falta pagar y el próximo vencimiento. Si quiero buscar algo que ya pagué, toco «Ver el mes». Me pareció que valía la pena ese toque extra para tener lo más frecuente a mano.
 
-Mi pedido fue bastante desprolijo. Quería que todas las secciones se parecieran al inicio, que el inicio quedara como estaba y que pudiera seguir hablándole a broti desde el mismo pie de pantalla.
+Una vez elegido el diseño, el agente que coordina lo baja a un plan. Por ejemplo, de ese pedido salen tres cosas que se pueden comprobar en el navegador.
 
-La primera vez se entendió a medias. Tuve que insistir con que eso incluía también los lugares a los que llegás desde cada sección. **Esa discusión la quiero tener mirando un diseño.** Es bastante más fácil decir «cuando entré acá perdí el chat» tocando una pantalla que leyendo un plan de veinte puntos.
+- Si entro a Plata, veo el total pendiente sin recorrer la lista entera.
+- Si abro «Ver el mes», busco un pago y vuelvo atrás, veo otra vez el resumen.
+- Si empiezo a escribirle a broti y cambio de sección, lo que escribí sigue ahí.
 
-## Qué miro antes de dar el sí
+Yo no tuve que redactar cada caso de prueba. Mi parte fue explicar qué quería poder hacer y revisar el recorrido. El segundo punto terminó siendo bastante más interesante de lo que parecía.
 
-Para cambios grandes pido varias alternativas en un HTML que pueda abrir en el navegador. Con datos de ejemplo, botones que funcionen y la posibilidad de entrar y volver. Si todas se ven lindas, intento hacer lo mismo en cada una.
+## Cómo se reparte el trabajo
 
-En Plata, por ejemplo, quiero saber cuánto me falta pagar, abrir el próximo vencimiento y, si tengo una duda, encontrar algo que ya pagué.
+Cuando empecé a usar Orca con varios agentes a la vez, me di cuenta de cuánto del proceso seguía estando en mi cabeza. Si a uno le explicaba cómo quería que funcionara Plata y a otro le pedía que rediseñara Casa, la sección de compras y gastos compartidos, ¿cómo se enteraba el segundo de que quería el mismo pie de pantalla en las dos?
 
-La opción que elegí muestra el total pendiente y el pago más cercano. Para ver todo el mes hay que tocar una vez más. Ese toque extra me pareció un buen intercambio. Casi siempre entro por lo primero.
-
-Esa decisión es mía. También decidir que el cambio es lo suficientemente importante como para hacerlo ahora. Una vez que me cierra el recorrido, la referencia queda guardada junto con el plan. Ahí puedo salir de la conversación un buen rato.
-
-## Qué pasa mientras tanto
-
-Hay una sesión que coordina. Cuando le doy el OK, divide el cambio en tareas que se puedan probar por separado. A quien implementa le pasa el diseño elegido, desde qué commit arrancar, qué archivos puede tocar y cómo comprobar que terminó.
+Lo que vale para toda la app queda escrito en las reglas del proyecto. Lo que decidí para una pantalla queda en el diseño y en el plan de esa tarea. Un agente coordina la entrega y le pasa a cada uno el contexto que necesita, desde qué commit arrancar, qué archivos puede tocar y cómo comprobar que terminó.
 
 Cada agente que escribe trabaja en una copia separada del repo, con su rama. En Git eso se llama *worktree*. Puedo tener a alguien trabajando en Casa mientras se revisa Plata sin que se pisen los archivos.
 
@@ -52,7 +52,11 @@ Aprendí a ponerle un límite a eso. En una entrega anterior llegué a tener cua
 
 Ahora prefiero tareas chicas, un coordinador y alguien construyendo. Si hay plata, permisos o riesgo de perder datos, vale la pena otra mirada. Las pruebas pesadas se hacen sobre el cambio integrado. Solo quien coordina publica.
 
-## Volvamos a esas tres pestañas
+## Una prueba que parecía pasar
+
+Durante la revisión, el agente abrió Plata en Chrome, entró a «Ver el mes», tocó la pestaña de pagos hechos y volvió para atrás. La URL era la correcta. El historial también. Pero las tres pestañas del detalle seguían en pantalla.
+
+Si la prueba terminaba en chequear la URL, ese cambio salía roto.
 
 El diseño decía que al volver tenía que aparecer otra vez el resumen de Plata. El navegador había retrocedido, pero el estado que mantenía abierto el detalle seguía ahí.
 
@@ -77,7 +81,7 @@ El informe también me tiene que decir qué quedó sin probar. En esa entrega fa
 
 Para el próximo proyecto quiero conservar casi todas esas decisiones. Hasta la de cuántos agentes poner a trabajar juntos.
 
-Separé lo reutilizable y lo subí a [App Kit](https://github.com/9gustin/app-kit). Es un template público que podés usar con Codex o Claude Code. Si lo abrís, hay varias carpetas que parecen hacer lo mismo. Así se reparten el trabajo.
+Separé lo reutilizable y lo subí a [App Kit](https://github.com/9gustin/app-kit). Es un template público. Si querés ver dónde termina escrita una instrucción como «antes de programar, mostrame cómo va a quedar», hay varias piezas que trabajan juntas.
 
 ### El contexto cuenta qué estamos haciendo
 
@@ -87,13 +91,13 @@ Si mañana se corta la sesión, el agente que retoma puede contrastar esos archi
 
 ### Las reglas y las skills cuentan cómo trabajamos
 
-[AGENTS.md](https://github.com/9gustin/app-kit/blob/main/AGENTS.md) guarda los acuerdos comunes. Claude los lee desde CLAUDE.md. Por ejemplo, si el cambio es grande, primero quiero ver el diseño. Si es un bug, primero quiero poder reproducirlo.
+[AGENTS.md](https://github.com/9gustin/app-kit/blob/main/AGENTS.md) guarda los acuerdos comunes. Por ejemplo, si el cambio es grande, primero quiero ver el diseño. Si es un bug, primero quiero poder reproducirlo.
 
 Una *skill* es una receta para una tarea que se repite. En [las cinco que dejé](https://github.com/9gustin/app-kit/tree/main/.agents/skills), `research` compara alternativas, `design` arma las propuestas y `coordinate` organiza la entrega. Separé `review-bugs` de `fix-bugs` porque a veces quiero entender qué se rompió y decidir prioridades antes de que alguien empiece a tocar código.
 
 ### Los agentes reparten responsabilidades
 
-En los perfiles de [Codex](https://github.com/9gustin/app-kit/tree/main/.codex/agents) y [Claude](https://github.com/9gustin/app-kit/tree/main/.claude/agents) repartí cinco responsabilidades. El investigador trae evidencia. El diseñador arma los recorridos. El planificador convierte la opción elegida en tareas. El constructor implementa una. El revisor busca cómo hacerla fallar.
+En los [perfiles de agentes](https://github.com/9gustin/app-kit/tree/main/.codex/agents) repartí cinco responsabilidades. El investigador trae evidencia. El diseñador arma los recorridos. El planificador convierte la opción elegida en tareas. El constructor implementa una. El revisor busca cómo hacerla fallar.
 
 Para arreglar un botón puedo resolver todo en la misma sesión. Para revisar quién puede ver las cuentas de una casa, me sirve que alguien que no escribió el cambio intente encontrarle un problema.
 
@@ -105,10 +109,10 @@ Con [`pnpm verify`](https://github.com/9gustin/app-kit/blob/main/scripts/browser
 
 Cuando reemplaces el cuaderno por tu producto, **cambiá también lo que prueba el navegador**. En una agenda me importa que un turno termine en el día correcto. En una app de gastos, que reintentar un pago no lo registre dos veces. Esa parte la tenés que definir vos.
 
-## Al día siguiente
+## Qué quiero decidir yo
 
-Vuelvo a abrir broti. Si para encontrar un pago tengo que pensar dónde lo habíamos puesto, ya tengo algo para la próxima iteración.
+Que el botón de volver funcione lo puedo comprobar con una prueba. Decidir si vale la pena esconder parte del mes detrás de ese botón requiere usar broti y ver si así me resulta más cómodo pagar mis cuentas.
 
-Puedo delegar que el botón funcione, que se pruebe y que llegue a producción. Para darme cuenta de que lo puse en el lugar equivocado me sigue sirviendo muchísimo usar la app.
+Ahí es donde quiero poner mi tiempo. Y si mañana encuentro algo que se rompió, además de pedir que lo arreglen, me queda una pregunta. ¿Qué instrucción o qué prueba faltó para que tuviera que descubrirlo yo?
 
 [Usar App Kit como plantilla](https://github.com/9gustin/app-kit/generate) · [Leer la guía de configuración](https://github.com/9gustin/app-kit/blob/main/docs/START.md)
